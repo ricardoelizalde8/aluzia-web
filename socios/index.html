@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de socio — Aluzia</title>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0F1738">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/aluzia.css">
+  <style>
+    /* ── Panel-specific styles ─────────────────────────────────── */
+    .panel-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .panel-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .panel-logo img { height: 36px; width: auto; }
+
+    .panel-greeting {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 28px;
+      font-style: normal;
+    }
+
+    /* Código destacado */
+    .codigo-box {
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 24px 20px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .codigo-label {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .codigo-value {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(212, 165, 116, 0.14);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      color: var(--accent);
+      font-family: 'Raleway', Arial, sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+      outline: none;
+    }
+    .btn-copy:hover { background: rgba(212, 165, 116, 0.22); }
+    .btn-copy.copied { color: #7ecb7e; border-color: #7ecb7e44; background: rgba(126,203,126,0.1); }
+    .codigo-nota {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    /* Multiple codes */
+    .codigos-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .codigo-chip {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      background: rgba(212,165,116,0.1);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 6px 18px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .codigo-chip:hover { background: rgba(212,165,116,0.2); }
+
+    /* Tarjetas de métricas */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px 14px;
+      text-align: center;
+    }
+    .metric-card.accent-border { border-color: var(--border-gold); }
+    .metric-label {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .metric-value {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+    }
+    .metric-soon {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.7rem;
+      color: var(--subtle);
+      margin-top: 6px;
+    }
+
+    /* Gráfica de barras */
+    .chart-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px 16px;
+      margin-bottom: 24px;
+    }
+    .chart-title {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    #chart-canvas {
+      width: 100%;
+      height: 120px;
+      display: block;
+      cursor: crosshair;
+    }
+    .chart-tooltip {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-align: center;
+      min-height: 1.4em;
+      margin-top: 8px;
+    }
+
+    /* Pie de página del panel */
+    .panel-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .panel-footer p {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .panel-footer p:last-child { margin-bottom: 0; }
+
+    .updated-line {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.75rem;
+      color: var(--subtle);
+      text-align: center;
+      padding-bottom: 8px;
+    }
+
+    /* Estados */
+    .state-center {
+      text-align: center;
+      padding: 60px 20px;
+      font-family: 'Inter', Arial, sans-serif;
+      color: var(--muted);
+    }
+    .state-center .icon { font-size: 2rem; margin-bottom: 12px; }
+    .state-center p { font-size: 0.95rem; line-height: 1.6; }
+    .state-center a { color: var(--accent); }
+
+    @media (max-width: 360px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+      .codigo-value { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading state -->
+  <div id="state-loading" class="panel-wrap">
+    <div class="panel-logo">
+      <a href="/"><img src="/assets/logo-aluzia.png" alt="Aluzia"></a>
+    </div>
+    <div class="state-center">
+      <div class="icon">✦</div>
+      <p>Cargando tu panel…</p>
+    </div>
+  </div>
+
+  <!-- Error state -->
+  <div id="state-error" class="panel-wrap" style="display:none">
+    <div class="panel-logo">
+      <a href="/"><img src="/assets/logo-aluzia.png" alt="Aluzia"></a>
+    </div>
+    <div class="state-center">
+      <div class="icon">✦</div>
+      <p>Este enlace no es válido.<br>Escríbenos a <a href="mailto:soporte@aluzia.app">soporte@aluzia.app</a>.</p>
+    </div>
+  </div>
+
+  <!-- Panel content -->
+  <div id="state-panel" class="panel-wrap" style="display:none">
+    <div class="panel-logo">
+      <a href="/"><img src="/assets/logo-aluzia.png" alt="Aluzia"></a>
+    </div>
+
+    <h1 id="greeting" class="panel-greeting"></h1>
+
+    <!-- Tu código -->
+    <div class="codigo-box" id="codigo-box">
+      <div class="codigo-label">Tu código</div>
+      <div id="codigo-display" class="codigo-value"></div>
+      <button id="btn-copy" class="btn-copy" onclick="copiarCodigo()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copiar código
+      </button>
+      <div class="codigo-nota">Tu comunidad recibe una semana gratis con tu código.</div>
+    </div>
+
+    <!-- Métricas -->
+    <div class="metrics-grid">
+      <div class="metric-card accent-border">
+        <div class="metric-label">Registros con tu código</div>
+        <div id="metric-total" class="metric-value">—</div>
+      </div>
+      <div class="metric-card accent-border">
+        <div class="metric-label">Pruebas activas</div>
+        <div id="metric-activas" class="metric-value">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Suscripciones activas</div>
+        <div class="metric-value" style="font-size:1rem; color:var(--muted)">—</div>
+        <div class="metric-soon">Disponible al activar suscripciones</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Comisión del mes</div>
+        <div class="metric-value" style="font-size:1rem; color:var(--muted)">—</div>
+        <div class="metric-soon">Disponible al activar suscripciones</div>
+      </div>
+    </div>
+
+    <!-- Gráfica -->
+    <div class="chart-section">
+      <div class="chart-title">Registros por día</div>
+      <canvas id="chart-canvas"></canvas>
+      <div id="chart-tooltip" class="chart-tooltip"></div>
+    </div>
+
+    <!-- Pie informativo -->
+    <div class="panel-footer">
+      <p>Ganas el 30% de lo que Aluzia recibe por cada persona que se suscribe con tu código, durante sus primeros 12 meses. Lo que Aluzia recibe es lo que paga tu comunidad, menos la comisión de Apple y los impuestos de su país. En tu panel verás cada comisión ya calculada.</p>
+      <p>Ejemplo en México: por una suscripción anual de $323, ganas alrededor de $71 (cifra aproximada).</p>
+      <p>Recuerda etiquetar tus publicaciones como #Publicidad.</p>
+      <p>¿Dudas? <a href="mailto:soporte@aluzia.app">soporte@aluzia.app</a></p>
+    </div>
+
+    <div id="updated-line" class="updated-line"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL  = 'https://zgnwuomirqahvhhxtocw.supabase.co';
+    const SUPABASE_ANON = 'sb_publishable_F4T4F2K2QYPj2JyckQlB-w_lgzIHEwE';
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+    function show(id)  { document.getElementById(id).style.display = ''; }
+    function hide(id)  { document.getElementById(id).style.display = 'none'; }
+
+    function formatDate(isoDate) {
+      const [y, m, d] = isoDate.split('-');
+      const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+      return d + ' ' + months[parseInt(m, 10) - 1];
+    }
+
+    // ── Copiar código ────────────────────────────────────────────────────────
+    let codigosTodos = [];
+    function copiarCodigo() {
+      const text = codigosTodos.join(', ');
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btn-copy');
+        btn.classList.add('copied');
+        btn.innerHTML = '✓ Copiado';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar código';
+        }, 2000);
+      }).catch(() => {
+        // fallback para Safari
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.style.position = 'fixed'; el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select(); document.execCommand('copy');
+        document.body.removeChild(el);
+      });
+    }
+
+    // ── Gráfica de barras ─────────────────────────────────────────────────────
+    function dibujarGrafica(dias) {
+      const canvas = document.getElementById('chart-canvas');
+      const dpr    = window.devicePixelRatio || 1;
+      const W      = canvas.offsetWidth;
+      const H      = 120;
+      canvas.width  = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const maxVal = Math.max(1, ...dias.map(d => d.registros));
+      const n      = dias.length;
+      const gap    = 2;
+      const barW   = Math.max(2, (W - gap * (n - 1)) / n);
+      const padTop = 10;
+      const padBot = 0;
+
+      ctx.clearRect(0, 0, W, H);
+
+      dias.forEach((d, i) => {
+        const h      = padTop + ((H - padTop - padBot) * (1 - d.registros / maxVal));
+        const x      = i * (barW + gap);
+        const barH   = H - padBot - h;
+        const alpha  = d.registros > 0 ? 0.75 : 0.18;
+        ctx.fillStyle = d.registros > 0
+          ? `rgba(212,165,116,${alpha})`
+          : 'rgba(255,255,255,0.08)';
+        ctx.beginPath();
+        ctx.roundRect(x, h, barW, Math.max(barH, 1), 2);
+        ctx.fill();
+      });
+
+      // Interacción: tap / hover
+      const tooltip = document.getElementById('chart-tooltip');
+      function handleInteraction(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const relX = clientX - rect.left;
+        const idx  = Math.floor(relX / (barW + gap));
+        if (idx >= 0 && idx < n) {
+          const d = dias[idx];
+          tooltip.textContent = formatDate(d.fecha) + ' — ' +
+            (d.registros === 1 ? '1 registro' : d.registros + ' registros');
+        }
+      }
+      canvas.addEventListener('mousemove', handleInteraction);
+      canvas.addEventListener('touchstart', handleInteraction, { passive: true });
+      canvas.addEventListener('mouseleave', () => { tooltip.textContent = ''; });
+    }
+
+    // ── Render panel ─────────────────────────────────────────────────────────
+    function renderPanel(data) {
+      document.getElementById('greeting').textContent = 'Hola, ' + data.nombre;
+
+      codigosTodos = data.codigos || [];
+
+      if (codigosTodos.length === 1) {
+        document.getElementById('codigo-display').textContent = codigosTodos[0];
+      } else if (codigosTodos.length > 1) {
+        const box = document.getElementById('codigo-display');
+        box.className = 'codigos-list';
+        codigosTodos.forEach(c => {
+          const chip = document.createElement('span');
+          chip.className = 'codigo-chip';
+          chip.textContent = c;
+          chip.onclick = () => { navigator.clipboard.writeText(c).catch(() => {}); };
+          box.appendChild(chip);
+        });
+      } else {
+        document.getElementById('codigo-display').textContent = '—';
+      }
+
+      document.getElementById('metric-total').textContent   = data.total;
+      document.getElementById('metric-activas').textContent = data.activas;
+
+      if (data.dias && data.dias.length > 0) {
+        // Draw after layout is ready
+        requestAnimationFrame(() => dibujarGrafica(data.dias));
+        window.addEventListener('resize', () => dibujarGrafica(data.dias));
+      }
+
+      // Hora de consulta
+      const ts = data.consultado_en ? data.consultado_en.slice(0, 16).replace('T', ' ') : '';
+      if (ts) document.getElementById('updated-line').textContent = 'Actualizado: ' + ts;
+
+      hide('state-loading');
+      show('state-panel');
+    }
+
+    // ── Init ─────────────────────────────────────────────────────────────────
+    async function init() {
+      const token = window.location.hash.slice(1).trim();
+      if (!token) {
+        hide('state-loading');
+        show('state-error');
+        return;
+      }
+
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/panel_socio', {
+          method:  'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey':        SUPABASE_ANON,
+            'Authorization': 'Bearer ' + SUPABASE_ANON,
+          },
+          body: JSON.stringify({ p_token: token }),
+        });
+
+        if (!res.ok) {
+          hide('state-loading');
+          show('state-error');
+          return;
+        }
+
+        const data = await res.json();
+        renderPanel(data);
+      } catch {
+        hide('state-loading');
+        show('state-error');
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
