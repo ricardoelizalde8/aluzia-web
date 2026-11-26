@@ -25,9 +25,13 @@
     .panel-logo {
       display: flex;
       justify-content: center;
-      margin-bottom: 28px;
+      margin-bottom: 36px;
+      margin-top: 8px;
     }
-    .panel-logo img { height: 36px; width: auto; }
+    .panel-logo img {
+      width: clamp(180px, 52vw, 320px);
+      height: auto;
+    }
 
     .panel-greeting {
       font-family: 'Raleway', Arial, sans-serif;
@@ -227,7 +231,7 @@
   <!-- Loading state -->
   <div id="state-loading" class="panel-wrap">
     <div class="panel-logo">
-      <a href="/"><img src="/assets/logo-aluzia.png" alt="Aluzia"></a>
+      <a href="/"><img src="/assets/logo-aluzia-full.png" alt="Aluzia"></a>
     </div>
     <div class="state-center">
       <div class="icon">✦</div>
@@ -238,7 +242,7 @@
   <!-- Error state -->
   <div id="state-error" class="panel-wrap" style="display:none">
     <div class="panel-logo">
-      <a href="/"><img src="/assets/logo-aluzia.png" alt="Aluzia"></a>
+      <a href="/"><img src="/assets/logo-aluzia-full.png" alt="Aluzia"></a>
     </div>
     <div class="state-center">
       <div class="icon">✦</div>
@@ -249,7 +253,7 @@
   <!-- Panel content -->
   <div id="state-panel" class="panel-wrap" style="display:none">
     <div class="panel-logo">
-      <a href="/"><img src="/assets/logo-aluzia.png" alt="Aluzia"></a>
+      <a href="/"><img src="/assets/logo-aluzia-full.png" alt="Aluzia"></a>
     </div>
 
     <h1 id="greeting" class="panel-greeting"></h1>
