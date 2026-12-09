@@ -103,6 +103,7 @@ img { max-width: 100%; display: block; }
   color: var(--muted);
   margin-bottom: 36px;
   max-width: 380px;
+  text-wrap: balance;
 }
 .appstore-area { display: none; /* unhide when ready */ }
 
