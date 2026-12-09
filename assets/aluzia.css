@@ -59,7 +59,7 @@ img { max-width: 100%; display: block; }
   max-width: calc(var(--max-w) + 120px);
   margin: 0 auto;
 }
-.site-logo img { height: 40px; width: auto; }
+.site-logo img { height: 80px; width: auto; }
 .site-nav { display: flex; gap: 28px; align-items: center; }
 .site-nav a {
   font-family: var(--font-sans);
@@ -101,10 +101,11 @@ img { max-width: 100%; display: block; }
   font-size: 1.05rem;
   line-height: 1.7;
   color: var(--muted);
-  margin-bottom: 36px;
+  margin-bottom: 0;
   max-width: 380px;
   text-wrap: balance;
 }
+.hero-text .desc:last-of-type { margin-bottom: 36px; }
 .appstore-area { display: none; /* unhide when ready */ }
 
 /* ── Phone frame ─────────────────────────────────────────────────────────────── */
@@ -284,6 +285,7 @@ img { max-width: 100%; display: block; }
 /* ── Responsive ──────────────────────────────────────────────────────────────── */
 @media (max-width: 680px) {
   .site-header { padding: 20px 24px; }
+  .site-logo img { height: 50px; }
   .site-nav a { font-size: 12px; letter-spacing: 0.06em; }
 
   .hero {
