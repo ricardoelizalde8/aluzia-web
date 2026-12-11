@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Invitación Aluzia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Cormorant+Infant:ital,wght@1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a premium nightly ritual, warm and contained
+   IDEA a handwritten letter at night with a boarding pass tucked inside for a "test flight"
+   PICTURE a nebular night sky with the Aluzia wordmark logo, then the pass itself
+   COLOUR Galaxia ground, Cosmos surfaces, Alba ink, official copper amber only for logo, rules and the main button
+   TYPE Cormorant Garamond + Inter, Cormorant Infant italic for the sign-off line
+   LAYOUT one centred letter column (max 620px) on laptop and phone; QR beside the button only on wide screens */
+:root{color-scheme:dark;--bg:#0F1738;--cos:#1B2554;--neb:#2D3C75;--ink:#F5EFE2;--soft:#c9c3d6;--amb:#B48250;--line:rgba(180,130,80,.4)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16.5px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:#3a2d1f;color:#f3dcc0;font-size:13px;text-align:center;padding:8px 16px;line-height:1.4}
+.sky{position:relative;height:clamp(300px,46vh,420px);overflow:hidden;background:radial-gradient(60% 70% at 25% 30%,rgba(155,111,168,.35),transparent 70%),radial-gradient(55% 65% at 80% 60%,rgba(93,169,184,.25),transparent 70%),radial-gradient(80% 90% at 50% 100%,#1B2554,transparent 70%),var(--bg)}
+.sky svg.dust{position:absolute;inset:0;width:100%;height:100%}
+.emblem{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(220px,46vw,360px);height:auto;filter:drop-shadow(0 0 26px rgba(168,128,72,.35))}
+.emblem{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.85}50%{opacity:1}}
+</style>
+<div class="draft" id="draft">Borrador: el enlace de descarga es provisional.</div>
+<header class="sky" aria-hidden="true">
+  <svg class="dust" id="dust" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 420"></svg>
+  <img class="emblem" src="logo.png" alt="">
+</header>
+
+<style>
+.letter{max-width:620px;margin:0 auto;padding:clamp(32px,6vw,56px) max(5vw,20px) 8px}
+.letter h1{font:300 clamp(36px,7vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0 0 28px;text-wrap:balance}
+.letter p{margin:0 0 18px;color:var(--ink)}
+.letter em{font-style:italic}
+.tip{border-left:1px solid var(--amb);padding:4px 0 4px 18px;margin:28px 0;color:var(--soft)}
+.tip b{color:var(--ink);font-weight:500}
+</style>
+<main>
+<article class="letter">
+  <h1>¡Hola! Esperamos que estas letras te encuentren muy bien.</h1>
+  <p>Abróchate el cinturón: te invitamos a un <em>test flight</em>, un vuelo de prueba rumbo al cosmos… No te preocupes: en realidad no vas a volar, y tu viaje (interior) no tiene ningún costo.</p>
+  <p>Queremos invitarte a probar Aluzia, una aplicación de cartas diarias con mantras y mensajes de poder personal con la que podrás… De hecho, no queremos contarte mucho: preferimos que la pruebes y nos cuentes tu experiencia.</p>
+  <p>Antes de lanzarla en la App Store, nos encantaría que formes parte de nuestra etapa <em>Friends &amp; Family</em>. Creemos en tu palabra y nos interesa mucho todo lo que tengas que decir: cómo te fue usándola, si te aportó algo valioso en tu vida y cómo podríamos mejorar la experiencia.</p>
+  <p>Confiamos en ti y queremos saber tu opinión. Por favor, aún no compartas nada del contenido ni del proyecto: cuando lo lancemos, te avisaremos para presumirlo juntos al mundo.</p>
+</article>
+
+<style>
+.passwrap{max-width:620px;margin:0 auto;padding:8px max(5vw,20px) 8px}
+.pass{position:relative;background:linear-gradient(160deg,#22305f,var(--cos) 60%);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pass .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 22px 14px;border-bottom:1px dashed var(--line)}
+.pass .top span{font:500 22px/1.1 "Cormorant Garamond",Georgia,serif}
+.pass .top small{color:var(--soft);font-size:13px}
+.pass .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 22px;border-bottom:1px dashed var(--line)}
+.pass .meta div{font-size:13px;color:var(--soft);line-height:1.35}
+.pass .meta b{display:block;color:var(--ink);font:500 18px/1.2 "Cormorant Garamond",Georgia,serif;margin-top:4px}
+.pass .body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:20px 22px 22px}
+.need{font-size:15px;line-height:1.5;color:var(--soft);background:rgba(15,23,56,.45);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.need b{color:var(--ink);font-weight:500}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-left:34px;margin-bottom:14px;color:var(--soft);font-size:15.5px;line-height:1.5}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border:1px solid var(--amb);border-radius:50%;color:var(--amb);font-size:12px;display:grid;place-items:center}
+.steps b{color:var(--ink);font-weight:500}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.code output{font:500 22px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--ink);background:rgba(15,23,56,.6);border:1px solid var(--line);border-radius:10px;padding:10px 14px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:500 16px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--amb);transition:background .2s,color .2s}
+.btn.main{background:var(--amb);color:#0F1738;width:100%}
+.btn.main:hover{background:#c69462}
+.btn.ghost{background:transparent;color:var(--ink);min-height:44px;padding:0 16px;font-size:14px}
+.btn.ghost:hover{background:rgba(180,130,80,.14)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.qr{display:none;text-align:center;color:var(--soft);font-size:13px;line-height:1.35}
+.qr .box{width:132px;height:132px;background:#F5EFE2;border-radius:10px;padding:8px;margin:0 auto 8px}
+.qr .box svg{width:100%;height:100%;display:block}
+.hint{font-size:13.5px;color:var(--soft);margin:10px 0 0;text-align:center}
+@media (min-width:700px){.qr{display:block}}
+@media (max-width:520px){.pass .meta{grid-template-columns:repeat(2,minmax(0,1fr))}.pass .body{grid-template-columns:minmax(0,1fr)}}
+.pass .notch{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line);top:56px}
+.pass .notch.l{left:-12px}.pass .notch.r{right:-12px}
+.prev{border:1px dashed var(--line);border-radius:14px;padding:16px 20px 18px;margin:0 0 26px}
+.prev-t{font:500 12px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--amb);margin:0 0 12px}
+.prev-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.prev p{color:var(--soft);font-size:15px;line-height:1.5;margin:0 0 12px}
+.prev p b{color:var(--ink);font-weight:500}
+.btn.ghost.wide{width:100%;min-height:44px;font-size:15px}
+.qr.small .box{width:104px;height:104px}
+@media (max-width:520px){.prev-body{grid-template-columns:minmax(0,1fr)}}
+.lead{color:var(--soft);font-size:15.5px;line-height:1.5;margin:0 0 16px}
+.lead b{color:var(--ink);font-weight:500}
+.btn.main.inline{margin-top:12px}
+</style>
+<section class="passwrap" aria-label="Tu pase previo y tu pase de abordar">
+  <div class="prev">
+    <p class="prev-t">Antes de tu vuelo</p>
+    <div class="prev-body">
+      <div>
+        <p>Necesitas un iPhone, un correo al que tengas acceso (te llegará un código para verificarlo) y unos 4 minutos.</p>
+        <p><b>Instala TestFlight</b>, la app oficial y gratuita de Apple para probar apps antes de su lanzamiento (ícono azul con una hélice blanca). Con ella podrás descargar Aluzia; enseguida te damos tu pase de abordar.</p>
+        <a class="btn ghost wide" id="tf" href="#">Instalar TestFlight</a>
+      </div>
+      <div class="qr small"><div class="box" id="qr1" role="img" aria-label="Código QR para instalar TestFlight"></div>¿Estás en tu computadora?<br>Escanéalo con tu iPhone.</div>
+    </div>
+  </div>
+
+  <div class="pass">
+    <span class="notch l"></span><span class="notch r"></span>
+    <div class="top"><span>Pase de abordar</span><small>Friends &amp; Family</small></div>
+    <div class="meta">
+      <div>Vuelo<b>Aluzia</b></div>
+      <div>Destino<b>Tu interior</b></div>
+      <div>Duración<b>30 días</b></div>
+      <div>Costo<b>$0</b></div>
+    </div>
+    <div class="body">
+      <div>
+        <ol class="steps">
+          <li>Con TestFlight ya instalado, toca <b>Descargar Aluzia</b>: es tu boleto. Se abrirá TestFlight con Aluzia; toca <b>Aceptar</b> y luego <b>Instalar</b>.
+            <a class="btn main inline" id="dl" href="#">Descargar Aluzia</a>
+          </li>
+          <li>Abre Aluzia y crea tu cuenta con tu correo y una contraseña. Te llegará un <b>código de verificación</b> a tu correo; escríbelo en la app. Si no lo ves, revisa tu carpeta de correo no deseado. Tendrás <b>30 días completamente gratis</b>.</li>
+          <li>Listo: úsala, juega y explora todo lo que quieras.</li>
+        </ol>
+      </div>
+      <div class="qr"><div class="box" id="qr" role="img" aria-label="Código QR para descargar Aluzia"></div>Escanéalo con tu iPhone<br>después de instalar TestFlight.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.after{max-width:620px;margin:0 auto;padding:28px max(5vw,20px) 0}
+.after p{margin:0 0 18px}
+.survey{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:6px 0 34px}
+.survey .btn{background:transparent;color:var(--ink)}
+.survey .btn:hover{background:rgba(180,130,80,.14)}
+.survey small{color:var(--soft);font-size:13.5px}
+.sign{text-align:center;padding:36px 0 64px;border-top:1px solid rgba(245,239,226,.12);margin-top:10px}
+.sign .bye{font:italic 500 26px/1.3 "Cormorant Infant","Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+.sign .who{font:500 16px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;color:var(--amb);margin:0}
+.sign .mark{width:150px;height:auto;margin:0 auto 18px;display:block}
+</style>
+<section class="after">
+  <div class="tip"><b>Tip de experto:</b> antes de abrir tu primera carta, ve al Menú (en la parte inferior de la pantalla) y, en la sección <em>Mi revelación</em>, elige cómo quieres abrirla. Hay más de 30 formas.</div>
+  <p>A los 15 días te pediremos, dentro de la app, que nos cuentes cómo te ha ido. Y si algo no funciona en el camino, puedes enviarnos una captura directo desde TestFlight.</p>
+  <p>Muchas gracias por ayudarnos. Esperamos que Aluzia te acompañe cada día a encontrar tu propia definición de luz y tu propia forma de vivirla.</p>
+  <div class="sign">
+    <img class="mark" src="logo.png" alt="Aluzia">
+    <p class="bye">nos vemos pronto.</p>
+    <p class="who">El equipo de Aluzia</p>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+  // Datos que se cambian antes de enviar
+  const LINK = 'https://testflight.apple.com/join/PENDIENTE';
+  const TESTFLIGHT = 'https://apps.apple.com/app/testflight/id899247664';
+  const DRAFT = true;
+
+  document.getElementById('dl').href = LINK;
+  document.getElementById('tf').href = TESTFLIGHT;
+  if (!DRAFT) document.getElementById('draft').remove();
+
+  // QR
+  function pintarQR(id, url) {
+    try {
+      const q = qrcode(0, 'M');
+      q.addData(url);
+      q.make();
+      document.getElementById(id).innerHTML = q.createSvgTag({cellSize: 4, margin: 0, scalable: true});
+    } catch (e) {
+      document.getElementById(id).textContent = '';
+    }
+  }
+  pintarQR('qr1', TESTFLIGHT);
+  pintarQR('qr', LINK);
+
+  // Polvo de luz, escaso y sereno
+  const d = document.getElementById('dust');
+  let s = 7, r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let h = '';
+  for (let i = 0; i < 70; i++) {
+    const x = r() * 1000, y = r() * 420, rad = 0.4 + r() * 1.3, o = 0.25 + r() * 0.6;
+    h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(2)}" fill="#F5EFE2" opacity="${o.toFixed(2)}"/>`;
+  }
+  d.innerHTML = h;
+}
+</script>
+</body>
+</html>
